@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MPI IPAS Kelas 4 SD - Energi dan Perubahannya</title>
+<style>
+  :root {
+    --primary: #FF7A00;
+    --primary-dark: #E06300;
+    --secondary: #00A8E8;
+    --secondary-dark: #007EA7;
+    --accent: #FFD100;
+    --success: #2EC4B6;
+    --success-dark: #1E9E92;
+    --danger: #FF595E;
+    --purple: #8338EC;
+    --bg-main: #F0F7FF;
+    --card-bg: #FFFFFF;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --shadow-clay: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06), inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+    --shadow-btn: 0 6px 0 rgba(0, 0, 0, 0.2), 0 10px 15px rgba(0, 0, 0, 0.15);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Segoe UI', 'Trebuchet MS', 'Comic Sans MS', system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Container 16:9 Responsive untuk Papan Interaktif Digital (PID) */
+  #pid-stage {
+    width: 100vw;
+    height: 100vh;
+    max-width: 177.78vh;
+    max-height: 56.25vw;
+    background: linear-gradient(135deg, #E0F2FE 0%, #FEF9C3 50%, #DCFCE7 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    border-radius: 12px;
+  }
+
+  /* Dekorasi Latar Belakang Animasi */
+  .bg-bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatSlow 12s infinite ease-in-out;
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+  }
+
+  /* Header Navigasi Utama */
+  #top-bar {
+    height: 11%;
+    min-height: 58px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 4px solid #CBD5E1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2%;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #FF9E00, #FF5400);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 0 #C2410C;
+  }
+
+  .brand-text h1 {
+    font-size: clamp(14px, 1.4vw, 20px);
+    color: var(--text-main);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .brand-text span {
+    font-size: clamp(11px, 0.95vw, 14px);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  /* Menu Navigasi Tengah */
+  #nav-pills {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .nav-btn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 14px;
+    font-size: clamp(12px, 1.1vw, 16px);
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #F1F5F9;
+    color: #475569;
+    box-shadow: 0 4px 0 #CBD5E1;
+    transition: all 0.15s ease;
+  }
+
+  .nav-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #CBD5E1;
+  }
+
+  .nav-btn.active {
+    background: linear-gradient(180deg, #00B4D8 0%, #0077B6 100%);
+    color: white;
+    box-shadow: 0 4px 0 #03045E;
+  }
+
+  /* Kontrol Kanan (Profil Siswa, Audio, Fullscreen) */
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .student-chip {
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    color: #92400E;
+    font-size: clamp(11px, 1vw, 15px);
+  }
+
+  .icon-ctrl-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: none;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #BFDBFE;
+    transition: transform 0.1s;
+  }
+
+  .icon-ctrl-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #BFDBFE;
+  }
+
+  .icon-ctrl-btn.muted {
+    background: #FEE2E2;
+    color: #B91C1C;
+    box-shadow: 0 4px 0 #FECACA;
+  }
+
+  /* Area Konten Utama */
+  #main-viewport {
+    flex: 1;
+    height: 89%;
+    position: relative;
+    z-index: 10;
+    padding: 1.5% 2.5%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.96) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Komponen Tombol 3D Clay */
+  .btn-3d {
+    border: none;
+    border-radius: 18px;
+    padding: 12px 24px;
+    font-size: clamp(14px, 1.3vw, 20px);
+    font-weight: 800;
+    color: white;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.12s, box-shadow 0.12s;
+    text-shadow: 0 2px 2px rgba(0,0,0,0.2);
+  }
+
+  .btn-3d:active {
+    transform: translateY(4px);
+  }
+
+  .btn-orange {
+    background: linear-gradient(180deg, #FF9E00 0%, #FF6D00 100%);
+    box-shadow: 0 6px 0 #C2410C, 0 10px 20px rgba(255, 109, 0, 0.3);
+  }
+  .btn-orange:active { box-shadow: 0 2px 0 #C2410C; }
+
+  .btn-blue {
+    background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+    box-shadow: 0 6px 0 #0369A1, 0 10px 20px rgba(2, 132, 199, 0.3);
+  }
+  .btn-blue:active { box-shadow: 0 2px 0 #0369A1; }
+
+  .btn-green {
+    background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+    box-shadow: 0 6px 0 #047857, 0 10px 20px rgba(5, 150, 105, 0.3);
+  }
+  .btn-green:active { box-shadow: 0 2px 0 #047857; }
+
+  .btn-purple {
+    background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+    box-shadow: 0 6px 0 #5B21B6, 0 10px 20px rgba(124, 58, 237, 0.3);
+  }
+  .btn-purple:active { box-shadow: 0 2px 0 #5B21B6; }
+
+  .btn-red {
+    background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+    box-shadow: 0 6px 0 #9F1239;
+  }
+  .btn-red:active { box-shadow: 0 2px 0 #9F1239; }
+
+  /* ================= 1. HALAMAN LOGIN & TUJUAN PEMBELAJARAN ================= */
+  .login-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 24px;
+    height: 100%;
+    align-items: stretch;
+  }
+
+  .clay-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    box-shadow: var(--shadow-clay);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .school-banner {
+    background: linear-gradient(135deg, #0284C7, #2563EB);
+    color: white;
+    padding: 14px 18px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 0 #1E40AF;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 6px;
+    font-size: clamp(13px, 1.15vw, 17px);
+  }
+
+  .pid-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 3px solid #CBD5E1;
+    font-size: clamp(15px, 1.3vw, 20px);
+    font-weight: 700;
+    color: #0F172A;
+    background: #F8FAFC;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .pid-input:focus {
+    border-color: #0284C7;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
+  }
+
+  .tp-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    overflow-y: auto;
+    padding-right: 4px;
+    flex: 1;
+  }
+
+  .tp-item {
+    background: #F8FAFC;
+    border-left: 6px solid #FF7A00;
+    border-radius: 12px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  .tp-num {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #FF7A00;
+    color: white;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .tp-text h4 {
+    font-size: clamp(12px, 1.05vw, 15px);
+    color: #0F172A;
+    font-weight: 800;
+  }
+
+  .tp-text p {
+    font-size: clamp(11px, 0.92vw, 13.5px);
+    color: #475569;
+    line-height: 1.25;
+  }
+
+  /* ================= 2. MENU MATERI EDUKASI (6 BAB) ================= */
+  .materi-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 12px;
+  }
+
+  .bab-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+
+  .bab-tab {
+    border: none;
+    border-radius: 14px;
+    padding: 10px 8px;
+    font-weight: 800;
+    font-size: clamp(11px, 1vw, 15px);
+    cursor: pointer;
+    background: white;
+    color: #334155;
+    box-shadow: 0 4px 0 #CBD5E1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .bab-tab.active {
+    background: linear-gradient(180deg, #FF9E00, #FF6D00);
+    color: white;
+    box-shadow: 0 4px 0 #C2410C;
+    transform: translateY(-2px);
+  }
+
+  .materi-stage {
+    flex: 1;
+    background: rgba(255,255,255,0.96);
+    border-radius: 22px;
+    padding: 18px 24px;
+    box-shadow: var(--shadow-clay);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    overflow: hidden;
+    align-items: center;
+  }
+
+  .materi-info {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+
+  .materi-badge {
+    display: inline-block;
+    background: #DBEAFE;
+    color: #1E40AF;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 6px;
+    width: fit-content;
+  }
+
+  .materi-info h2 {
+    font-size: clamp(20px, 2vw, 28px);
+    color: #0F172A;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .materi-desc {
+    font-size: clamp(13px, 1.15vw, 17px);
+    color: #334155;
+    line-height: 1.45;
+    background: #F8FAFC;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid #E2E8F0;
+    margin-bottom: 10px;
+  }
+
+  .energy-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .e-mini-card {
+    background: #FFFBEB;
+    border: 2px solid #FDE68A;
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    box-shadow: 0 3px 0 #FCD34D;
+  }
+
+  .e-mini-card:hover, .e-mini-card.selected {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    transform: translateY(-2px);
+  }
+
+  .materi-interactive-box {
+    height: 100%;
+    background: linear-gradient(145deg, #EFF6FF, #F0FDF4);
+    border: 3px dashed #93C5FD;
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    position: relative;
+  }
+
+  /* ================= 3. MENU GAME EDUKASI (1P & 2P SPLIT SCREEN) ================= */
+  .game-mode-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    height: 100%;
+    align-items: center;
+    padding: 1% 3%;
+  }
+
+  .mode-card {
+    background: white;
+    border-radius: 28px;
+    padding: 28px;
+    height: 92%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: var(--shadow-clay);
+    border: 4px solid transparent;
+    transition: transform 0.2s;
+  }
+
+  .mode-card:hover { transform: translateY(-4px); }
+  .mode-card.p1-theme { border-color: #38BDF8; background: linear-gradient(180deg, #FFFFFF 60%, #E0F2FE 100%); }
+  .mode-card.p2-theme { border-color: #FB923C; background: linear-gradient(180deg, #FFFFFF 60%, #FFEDD5 100%); }
+
+  /* Arena Game 1 Player */
+  .p1-arena {
+    background: white;
+    border-radius: 24px;
+    padding: 20px 28px;
+    height: 100%;
+    box-shadow: var(--shadow-clay);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .p1-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F1F5F9;
+    padding: 10px 18px;
+    border-radius: 16px;
+  }
+
+  .options-grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .game-opt-btn {
+    padding: 16px 20px;
+    border-radius: 18px;
+    border: 3px solid #CBD5E1;
+    background: #FFFFFF;
+    font-size: clamp(14px, 1.3vw, 19px);
+    font-weight: 800;
+    color: #1E293B;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 5px 0 #CBD5E1;
+    transition: all 0.12s;
+  }
+
+  .game-opt-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #CBD5E1;
+  }
+
+  .game-opt-btn.correct {
+    background: #10B981 !important;
+    border-color: #059669 !important;
+    color: white !important;
+    box-shadow: 0 5px 0 #047857 !important;
+  }
+
+  .game-opt-btn.wrong {
+    background: #EF4444 !important;
+    border-color: #DC2626 !important;
+    color: white !important;
+    box-shadow: 0 5px 0 #B91C1C !important;
+  }
+
+  /* Arena Game 2 Player Split-Screen PID */
+  .split-arena {
+    display: grid;
+    grid-template-columns: 1fr 14px 1fr;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-clay);
+    background: #1E293B;
+  }
+
+  .player-zone {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .p1-zone {
+    background: linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 100%);
+  }
+
+  .p2-zone {
+    background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
+  }
+
+  .split-divider {
+    background: linear-gradient(180deg, #FF7A00, #FFD100, #00A8E8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .vs-badge {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #0F172A;
+    color: #FFD100;
+    border: 4px solid white;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  .player-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 16px;
+    color: white;
+    font-weight: 900;
+  }
+
+  .p1-header { background: linear-gradient(90deg, #EA580C, #F97316); box-shadow: 0 4px 0 #9A3412; }
+  .p2-header { background: linear-gradient(90deg, #0284C7, #0EA5E9); box-shadow: 0 4px 0 #075985; }
+
+  /* Bar Baterai / Roket Energi 2 Player */
+  .energy-meter-wrap {
+    background: rgba(255,255,255,0.85);
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    border: 2px solid rgba(0,0,0,0.08);
+  }
+
+  .battery-track {
+    width: 100%;
+    height: 22px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid #94A3B8;
+  }
+
+  .battery-fill-p1 {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #F97316, #FACC15);
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .battery-fill-p2 {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0284C7, #34D399);
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .split-question-card {
+    background: white;
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    border: 2px solid #E2E8F0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .split-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .split-btn {
+    padding: 14px 10px;
+    border-radius: 14px;
+    border: 2px solid #CBD5E1;
+    background: white;
+    font-weight: 800;
+    font-size: clamp(13px, 1.15vw, 17px);
+    color: #1E293B;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #CBD5E1;
+    transition: transform 0.1s;
+  }
+
+  .split-btn:active { transform: translateY(3px); }
+
+  /* ================= 4. MENU LATIHAN SOAL (10 PG + 5 ISIAN) ================= */
+  .quiz-container {
+    background: rgba(255,255,255,0.96);
+    border-radius: 24px;
+    padding: 18px 24px;
+    height: 100%;
+    box-shadow: var(--shadow-clay);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .quiz-nav-dots {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .q-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 2px solid #CBD5E1;
+    background: #F8FAFC;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    color: #475569;
+  }
+
+  .q-dot.current {
+    border-color: #0284C7;
+    background: #E0F2FE;
+    color: #0369A1;
+    transform: scale(1.1);
+  }
+
+  .q-dot.answered {
+    background: #10B981;
+    border-color: #059669;
+    color: white;
+  }
+
+  /* Virtual Keyboard Layar Sentuh untuk Isian PID */
+  .virtual-kb {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    background: #E2E8F0;
+    padding: 10px;
+    border-radius: 16px;
+    margin-top: 8px;
+  }
+
+  .kb-key {
+    padding: 10px 4px;
+    border-radius: 10px;
+    border: none;
+    background: white;
+    font-weight: 800;
+    font-size: clamp(13px, 1.1vw, 17px);
+    color: #0F172A;
+    box-shadow: 0 3px 0 #94A3B8;
+    cursor: pointer;
+  }
+
+  .kb-key:active { transform: translateY(2px); }
+
+  /* ================= 5. MENU REFLEKSI PEMBELAJARAN ================= */
+  .refleksi-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+    height: 100%;
+  }
+
+  .ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+
+  .ref-row {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .emoji-choices {
+    display: flex;
+    gap: 6px;
+  }
+
+  .emoji-btn {
+    border: 2px solid #CBD5E1;
+    background: white;
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.15s;
+  }
+
+  .emoji-btn.active {
+    background: #FEF08A;
+    border-color: #EAB308;
+    transform: scale(1.06);
+    box-shadow: 0 3px 0 #CA8A04;
+  }
+
+  .cert-card {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border: 6px double #F59E0B;
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: var(--shadow-clay);
+  }
+
+  /* Custom Toast / Modal Pengganti alert() */
+  #custom-toast {
+    position: absolute;
+    top: 13%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #0F172A;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 16px;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    border: 2px solid #FFD100;
+  }
+
+  #custom-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+  }
+</style>
+</head>
+<body>
+
+<div id="pid-stage">
+  <!-- Dekorasi Gelembung Latar -->
+  <div class="bg-bubble" style="width:180px;height:180px;background:#38BDF8;top:-40px;left:5%;"></div>
+  <div class="bg-bubble" style="width:240px;height:240px;background:#FACC15;bottom:-60px;right:8%;animation-delay:3s;"></div>
+  <div class="bg-bubble" style="width:140px;height:140px;background:#34D399;top:40%;left:48%;animation-delay:6s;"></div>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div id="custom-toast">Pesan Notifikasi</div>
+
+  <!-- HEADER NAVIGASI -->
+  <header id="top-bar">
+    <div class="brand-badge">
+      <div class="brand-icon">⚡</div>
+      <div class="brand-text">
+        <h1>IPAS KELAS 4 SD</h1>
+        <span>Energi & Perubahannya • SDN Batu Ampar</span>
+      </div>
+    </div>
+
+    <nav id="nav-pills" style="display:none;">
+      <button class="nav-btn active" data-target="screen-materi" onclick="switchScreen('screen-materi')">📚 Materi</button>
+      <button class="nav-btn" data-target="screen-game" onclick="switchScreen('screen-game')">🎮 Game Edukasi</button>
+      <button class="nav-btn" data-target="screen-latihan" onclick="switchScreen('screen-latihan')">📝 Latihan Soal</button>
+      <button class="nav-btn" data-target="screen-refleksi" onclick="switchScreen('screen-refleksi')">🌟 Refleksi</button>
+    </nav>
+
+    <div class="top-controls">
+      <div class="student-chip" id="student-badge" style="display:none;">
+        <span>🧑‍🎓</span>
+        <span id="display-student-info">Siswa (No. -)</span>
+      </div>
+      <button class="icon-ctrl-btn" id="btn-bgm" title="Musik Latar (Backsound)" onclick="toggleBGM()">🎵</button>
+      <button class="icon-ctrl-btn" id="btn-sfx" title="Efek Suara Tombol" onclick="toggleSFX()">🔊</button>
+      <button class="icon-ctrl-btn" id="btn-fullscreen" title="Layar Penuh PID" onclick="toggleFullScreen()">⛶</button>
+    </div>
+  </header>
+
+  <!-- VIEWPORT UTAMA -->
+  <main id="main-viewport">
+
+    <!-- ==================== 1. SCREEN LOGIN & IDENTITAS ==================== -->
+    <section id="screen-login" class="screen active">
+      <div class="login-grid">
+        <!-- Kartu Kiri: Identitas & Form Login -->
+        <div class="clay-card" style="justify-content: space-between;">
+          <div>
+            <div class="school-banner">
+              <div style="font-size:38px;">🏫</div>
+              <div>
+                <div style="font-size:12px;opacity:0.9;font-weight:700;letter-spacing:0.5px;">MEDIA PEMBELAJARAN INTERAKTIF (MPI)</div>
+                <div style="font-size:clamp(16px,1.5vw,22px);font-weight:900;">SD NEGERI BATU AMPAR</div>
+                <div style="font-size:13px;font-weight:600;">Penyusun: Guru Kelas 4 SD • Mapel: IPAS</div>
+              </div>
+            </div>
+
+            <div style="text-align:center;margin:10px 0;">
+              <span style="background:#FEF3C7;color:#B45309;padding:5px 14px;border-radius:99px;font-weight:800;font-size:13px;">
+                ✨ Topik: Energi dan Perubahannya ✨
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-nama">👤 Nama Lengkap Siswa:</label>
+              <input type="text" id="input-nama" class="pid-input" placeholder="Ketik nama kamu di sini..." autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="input-absen">🔢 Nomor Absen:</label>
+              <input type="number" id="input-absen" class="pid-input" placeholder="Contoh: 12" min="1" max="50">
+            </div>
+          </div>
+
+          <button class="btn-3d btn-orange" style="width:100%;padding:16px;font-size:20px;" onclick="handleLogin()">
+            🚀 MULAI BELAJAR SEKARANG
+          </button>
+        </div>
+
+        <!-- Kartu Kanan: 6 Tujuan Pembelajaran -->
+        <div class="clay-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h3 style="font-size:clamp(16px,1.4vw,21px);color:#0F172A;font-weight:900;">🎯 Tujuan Pembelajaran Hari Ini</h3>
+            <span style="background:#DCFCE7;color:#166534;padding:4px 10px;border-radius:10px;font-weight:800;font-size:12px;">6 Materi Pokok</span>
+          </div>
+          <div class="tp-list">
+            <div class="tp-item">
+              <div class="tp-num">1</div>
+              <div class="tp-text">
+                <h4>Pengertian Energi</h4>
+                <p>Menjelaskan pengertian energi dan mengidentifikasi berbagai bentuk energi.</p>
+              </div>
+            </div>
+            <div class="tp-item" style="border-left-color:#EF4444;">
+              <div class="tp-num" style="background:#EF4444;">2</div>
+              <div class="tp-text">
+                <h4>Energi Panas</h4>
+                <p>Mengidentifikasi sumber energi panas serta manfaatnya dalam kehidupan sehari-hari.</p>
+              </div>
+            </div>
+            <div class="tp-item" style="border-left-color:#F59E0B;">
+              <div class="tp-num" style="background:#F59E0B;">3</div>
+              <div class="tp-text">
+                <h4>Energi Cahaya</h4>
+                <p>Menjelaskan manfaat energi cahaya bagi manusia, hewan, dan tumbuhan.</p>
+              </div>
+            </div>
+            <div class="tp-item" style="border-left-color:#8B5CF6;">
+              <div class="tp-num" style="background:#8B5CF6;">4</div>
+              <div class="tp-text">
+                <h4>Energi Bunyi</h4>
+                <p>Mengidentifikasi sumber bunyi dan menjelaskan bagaimana bunyi dihasilkan.</p>
+              </div>
+            </div>
+            <div class="tp-item" style="border-left-color:#0EA5E9;">
+              <div class="tp-num" style="background:#0EA5E9;">5</div>
+              <div class="tp-text">
+                <h4>Perubahan Energi</h4>
+                <p>Menjelaskan berbagai perubahan bentuk energi melalui contoh sehari-hari.</p>
+              </div>
+            </div>
+            <div class="tp-item" style="border-left-color:#10B981;">
+              <div class="tp-num" style="background:#10B981;">6</div>
+              <div class="tp-text">
+                <h4>Penghematan Energi</h4>
+                <p>Menunjukkan perilaku hemat energi secara bijak dalam kehidupan sehari-hari.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SCREEN MATERI EDUKASI (6 BAB) ==================== -->
+    <section id="screen-materi" class="screen">
+      <div class="materi-layout">
+        <div class="bab-tabs">
+          <button class="bab-tab active" onclick="selectBab(0)"><span>⚡</span><span>1. Pengertian</span></button>
+          <button class="bab-tab" onclick="selectBab(1)"><span>🔥</span><span>2. Energi Panas</span></button>
+          <button class="bab-tab" onclick="selectBab(2)"><span>☀️</span><span>3. Energi Cahaya</span></button>
+          <button class="bab-tab" onclick="selectBab(3)"><span>🔊</span><span>4. Energi Bunyi</span></button>
+          <button class="bab-tab" onclick="selectBab(4)"><span>🔄</span><span>5. Perubahan</span></button>
+          <button class="bab-tab" onclick="selectBab(5)"><span>🌱</span><span>6. Hemat Energi</span></button>
+        </div>
+
+        <div class="materi-stage" id="materi-content-area">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SCREEN GAME EDUKASI ==================== -->
+    <section id="screen-game" class="screen">
+      <!-- Pemilih Mode 1P vs 2P -->
+      <div id="game-lobby" class="game-mode-selector">
+        <div class="mode-card p1-theme">
+          <div>
+            <div style="font-size:64px;margin-bottom:8px;">🧑‍🚀⚡</div>
+            <h2 style="font-size:clamp(20px,1.8vw,28px);color:#0369A1;font-weight:900;">MODE 1 PLAYER</h2>
+            <p style="color:#475569;font-weight:600;margin-top:6px;font-size:15px;">
+              Petualangan Mandiri! Taklukkan 4 tantangan seru: Pilihan Ganda Cepat, Tebak Gambar Energi, Puzzle Perubahan Energi, dan Pilah Hemat Energi.
+            </p>
+          </div>
+          <div style="background:#E0F2FE;padding:12px 18px;border-radius:14px;width:100%;font-weight:800;color:#0284C7;">
+            Pemain Aktif: <span id="p1-lobby-name">Siswa</span>
+          </div>
+          <button class="btn-3d btn-blue" style="width:100%;padding:16px;" onclick="start1PlayerGame()">
+            🎮 MAIN 1 PLAYER
+          </button>
+        </div>
+
+        <div class="mode-card p2-theme">
+          <div>
+            <div style="font-size:64px;margin-bottom:8px;">🔴⚔️🔵</div>
+            <h2 style="font-size:clamp(20px,1.8vw,28px);color:#C2410C;font-weight:900;">MODE 2 PLAYER DUEL PID</h2>
+            <p style="color:#475569;font-weight:600;margin-top:6px;font-size:15px;">
+              Layar Papan Interaktif Digital terbagi 2! Adu cepat mengisi Baterai Energi bersama teman di depan kelas.
+            </p>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;">
+            <input type="text" id="p2-name-left" class="pid-input" style="padding:8px 12px;font-size:15px;border-color:#F97316;" value="Pemain 1" placeholder="Nama Kiri">
+            <input type="text" id="p2-name-right" class="pid-input" style="padding:8px 12px;font-size:15px;border-color:#0EA5E9;" value="Pemain 2" placeholder="Nama Kanan">
+          </div>
+          <button class="btn-3d btn-orange" style="width:100%;padding:16px;" onclick="start2PlayerGame()">
+            ⚔️ MULAI DUEL 1 VS 1
+          </button>
+        </div>
+      </div>
+
+      <!-- Arena 1 Player -->
+      <div id="game-1p-view" class="p1-arena" style="display:none;">
+        <div class="p1-hud">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="btn-3d btn-red" style="padding:8px 14px;font-size:14px;" onclick="exitGameToLobby()">⬅ Keluar</button>
+            <span style="font-weight:900;color:#0F172A;font-size:17px;" id="p1-stage-label">Ronde 1/8</span>
+          </div>
+          <div style="background:#FEF3C7;border:2px solid #F59E0B;padding:6px 16px;border-radius:99px;font-weight:900;color:#B45309;">
+            ⭐ Skor: <span id="p1-score-val">0</span>
+          </div>
+        </div>
+        <div id="p1-dynamic-body" style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0;">
+          <!-- Konten ronde 1P -->
+        </div>
+      </div>
+
+      <!-- Arena 2 Player Split-Screen -->
+      <div id="game-2p-view" class="split-arena" style="display:none;">
+        <!-- SISI KIRI: PEMAIN 1 -->
+        <div class="player-zone p1-zone">
+          <div>
+            <div class="player-header-bar p1-header">
+              <span id="hud-p1-name">🔴 Pemain 1</span>
+              <span id="hud-p1-score">Skor: 0</span>
+            </div>
+            <div class="energy-meter-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#9A3412;margin-bottom:3px;">
+                <span>⚡ Daya Baterai Energi</span>
+                <span id="hud-p1-pct">0%</span>
+              </div>
+              <div class="battery-track">
+                <div class="battery-fill-p1" id="bar-p1"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-question-card" id="qcard-p1">
+            <!-- Soal P1 -->
+          </div>
+
+          <div class="split-opts" id="opts-p1">
+            <!-- Tombol P1 -->
+          </div>
+        </div>
+
+        <!-- PEMISAH TENGAH -->
+        <div class="split-divider">
+          <div class="vs-badge">VS</div>
+          <button onclick="exitGameToLobby()" title="Keluar Duel" style="position:absolute;bottom:14px;width:36px;height:36px;border-radius:50%;border:2px solid white;background:#EF4444;color:white;font-weight:900;cursor:pointer;z-index:6;">✕</button>
+        </div>
+
+        <!-- SISI KANAN: PEMAIN 2 -->
+        <div class="player-zone p2-zone">
+          <div>
+            <div class="player-header-bar p2-header">
+              <span id="hud-p2-name">🔵 Pemain 2</span>
+              <span id="hud-p2-score">Skor: 0</span>
+            </div>
+            <div class="energy-meter-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#075985;margin-bottom:3px;">
+                <span>⚡ Daya Baterai Energi</span>
+                <span id="hud-p2-pct">0%</span>
+              </div>
+              <div class="battery-track">
+                <div class="battery-fill-p2" id="bar-p2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-question-card" id="qcard-p2">
+            <!-- Soal P2 -->
+          </div>
+
+          <div class="split-opts" id="opts-p2">
+            <!-- Tombol P2 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SCREEN LATIHAN SOAL (10 PG + 5 ISIAN) ==================== -->
+    <section id="screen-latihan" class="screen">
+      <div class="quiz-container" id="quiz-main-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #E2E8F0;padding-bottom:10px;">
+          <div>
+            <span id="quiz-section-badge" style="background:#DBEAFE;color:#1E40AF;padding:4px 12px;border-radius:99px;font-weight:800;font-size:13px;">
+              Bagian A: Pilihan Ganda (1 - 10)
+            </span>
+            <h3 id="quiz-q-counter" style="font-size:18px;font-weight:900;color:#0F172A;margin-top:4px;">Soal Nomor 1 dari 15</h3>
+          </div>
+          <div class="quiz-nav-dots" id="quiz-dots-container"></div>
+        </div>
+
+        <div id="quiz-question-stage" style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0;overflow-y:auto;">
+          <!-- Soal aktif dirender di sini -->
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:2px solid #E2E8F0;padding-top:10px;">
+          <button class="btn-3d btn-blue" id="btn-prev-q" onclick="navQuiz(-1)">⬅ Sebelumnya</button>
+          <button class="btn-3d btn-green" id="btn-submit-quiz" onclick="finishQuiz()">✅ Selesai & Lihat Nilai</button>
+          <button class="btn-3d btn-orange" id="btn-next-q" onclick="navQuiz(1)">Selanjutnya ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SCREEN REFLEKSI PEMBELAJARAN ==================== -->
+    <section id="screen-refleksi" class="screen">
+      <div class="refleksi-grid">
+        <!-- Kiri: Penilaian Diri 6 Tujuan & Checklist Hemat Energi -->
+        <div class="clay-card" style="justify-content:space-between;">
+          <div>
+            <h3 style="font-size:19px;font-weight:900;color:#0F172A;margin-bottom:4px;">🪞 Refleksi Pemahaman Materi</h3>
+            <p style="font-size:13px;color:#475569;margin-bottom:10px;">Pilih ekspresi yang menggambarkan pemahamanmu pada setiap materi:</p>
+          </div>
+          <div class="ref-list" id="refleksi-items-container">
+            <!-- 6 item refleksi -->
+          </div>
+          <div style="background:#ECFDF5;border:2px solid #6EE7B7;border-radius:14px;padding:10px 14px;margin-top:10px;">
+            <div style="font-weight:800;color:#065F46;font-size:14px;margin-bottom:6px;">🌱 Komitmen Hemat Energi Saya:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:700;color:#047857;">
+              <label style="cursor:pointer;"><input type="checkbox" checked onchange="playSFX('click');updateCert()"> Mematikan lampu siang hari</label>
+              <label style="cursor:pointer;"><input type="checkbox" checked onchange="playSFX('click');updateCert()"> Menutup keran air rapat</label>
+              <label style="cursor:pointer;"><input type="checkbox" checked onchange="playSFX('click');updateCert()"> Mematikan TV jika tidak ditonton</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Kartu Sertifikat Penghargaan -->
+        <div class="cert-card">
+          <div style="font-size:44px;">🏆🌟</div>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#B45309;letter-spacing:1px;">SERTIFIKAT BELAJAR IPAS</div>
+            <h2 style="font-size:22px;font-weight:900;color:#78350F;margin:4px 0;">SD NEGERI BATU AMPAR</h2>
+            <p style="font-size:13px;color:#92400E;">Diberikan dengan bangga kepada:</p>
+          </div>
+
+          <div style="background:white;padding:12px 24px;border-radius:16px;border:2px dashed #F59E0B;width:100%;">
+            <div id="cert-student-name" style="font-size:22px;font-weight:900;color:#0F172A;">Nama Siswa</div>
+            <div id="cert-student-absen" style="font-size:14px;font-weight:700;color:#64748B;">Nomor Absen: -</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;">
+            <div style="background:#EFF6FF;padding:8px;border-radius:12px;">
+              <div style="font-size:11px;font-weight:800;color:#1D4ED8;">NILAI LATIHAN</div>
+              <div id="cert-quiz-score" style="font-size:20px;font-weight:900;color:#1E3A8A;">Belum Selesai</div>
+            </div>
+            <div style="background:#F0FDF4;padding:8px;border-radius:12px;">
+              <div style="font-size:11px;font-weight:800;color:#15803D;">STATUS PEMAHAMAN</div>
+              <div id="cert-ref-status" style="font-size:16px;font-weight:900;color:#14532D;">Hebat! ⭐</div>
+            </div>
+          </div>
+
+          <button class="btn-3d btn-green" style="width:100%;" onclick="celebrateFinish()">
+            🎉 RAYAKAN KELULUSAN BELAJAR
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ==========================================================================
+   1. SISTEM AUDIO OFFLINE (WEB AUDIO API - SFX & BACKSOUND CERIA)
+   ========================================================================== */
+let audioCtx = null;
+let sfxEnabled = true;
+let bgmEnabled = true;
+let bgmInterval = null;
+let bgmStep = 0;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playSFX(type) {
+  if (!sfxEnabled) return;
+  initAudio();
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  if (type === 'click') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, now);
+    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+    osc.start(now);
+    osc.stop(now + 0.09);
+  } else if (type === 'correct') {
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(523.25, now); // C5
+    osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+    osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+    osc.start(now);
+    osc.stop(now + 0.35);
+  } else if (type === 'wrong') {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(240, now);
+    osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+    osc.start(now);
+    osc.stop(now + 0.26);
+  } else if (type === 'win') {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, idx) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'triangle';
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(freq, now + idx * 0.11);
+      g.gain.setValueAtTime(0.2, now + idx * 0.11);
+      g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.11 + 0.3);
+      o.start(now + idx * 0.11);
+      o.stop(now + idx * 0.11 + 0.3);
+    });
+  }
+}
+
+// Nada Backsound Ceria Bertempo Sedang (Marimba/Bell lembut)
+const melodyNotes = [
+  523.25, 0, 659.25, 587.33, 523.25, 0, 392.00, 0,
+  440.00, 523.25, 659.25, 0, 587.33, 0, 0, 0,
+  523.25, 0, 659.25, 783.99, 659.25, 0, 523.25, 0,
+  587.33, 493.88, 523.25, 0, 0, 0, 0, 0
+];
+
+function startBGM() {
+  if (bgmInterval) clearInterval(bgmInterval);
+  bgmInterval = setInterval(() => {
+    if (!bgmEnabled || !audioCtx || audioCtx.state !== 'running') return;
+    const freq = melodyNotes[bgmStep % melodyNotes.length];
+    bgmStep++;
+    if (freq > 0) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.045, now); // Volume lembut agar tidak mengganggu
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.29);
+    }
+  }, 320);
+}
+
+function toggleBGM() {
+  initAudio();
+  bgmEnabled = !bgmEnabled;
+  const btn = document.getElementById('btn-bgm');
+  btn.textContent = bgmEnabled ? '🎵' : '🔇';
+  btn.classList.toggle('muted', !bgmEnabled);
+  playSFX('click');
+}
+
+function toggleSFX() {
+  sfxEnabled = !sfxEnabled;
+  const btn = document.getElementById('btn-sfx');
+  btn.textContent = sfxEnabled ? '🔊' : '🔈';
+  btn.classList.toggle('muted', !sfxEnabled);
+  if (sfxEnabled) playSFX('click');
+}
+
+function toggleFullScreen() {
+  playSFX('click');
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('custom-toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ==========================================================================
+   2. STATE SISWA & NAVIGASI HALAMAN
+   ========================================================================== */
+const studentData = {
+  nama: 'Siswa Kelas 4',
+  absen: '1',
+  quizScore: null
+};
+
+function handleLogin() {
+  initAudio();
+  startBGM();
+  const namaInput = document.getElementById('input-nama').value.trim();
+  const absenInput = document.getElementById('input-absen').value.trim();
+
+  if (!namaInput) {
+    playSFX('wrong');
+    showToast('⚠️ Silakan isi Nama Lengkap kamu terlebih dahulu!');
+    return;
+  }
+  if (!absenInput) {
+    playSFX('wrong');
+    showToast('⚠️ Silakan isi Nomor Absen kamu terlebih dahulu!');
+    return;
+  }
+
+  studentData.nama = namaInput;
+  studentData.absen = absenInput;
+
+  document.getElementById('display-student-info').textContent = `${studentData.nama} (Absen ${studentData.absen})`;
+  document.getElementById('student-badge').style.display = 'flex';
+  document.getElementById('nav-pills').style.display = 'flex';
+  document.getElementById('p1-lobby-name').textContent = studentData.nama;
+  document.getElementById('p2-name-left').value = studentData.nama;
+  document.getElementById('cert-student-name').textContent = studentData.nama;
+  document.getElementById('cert-student-absen').textContent = `Nomor Absen: ${studentData.absen} • Kelas 4 SD`;
+
+  playSFX('win');
+  showToast(`🎉 Selamat datang, ${studentData.nama}!`);
+  switchScreen('screen-materi');
+}
+
+function switchScreen(screenId) {
+  playSFX('click');
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.target === screenId);
+  });
+
+  if (screenId === 'screen-refleksi') updateCert();
+}
+
+/* ==========================================================================
+   3. KONTEN MATERI EDUKASI INTERAKTIF (6 BAB)
+   ========================================================================== */
+const babData = [
+  {
+    badge: 'Bab 1 • Tujuan Pembelajaran 1',
+    title: 'Pengertian & Bentuk Energi',
+    desc: '<b>Energi</b> adalah kemampuan untuk melakukan usaha atau kerja. Energi tidak dapat dilihat, tetapi pengaruhnya dapat kita rasakan. Klik kartu bentuk energi di bawah untuk melihat contohnya!',
+    cards: [
+      { icon: '🔥', name: 'Energi Panas', info: 'Energi yang menyebabkan benda menjadi hangat/panas. Contoh: Matahari, api kompor.' },
+      { icon: '💡', name: 'Energi Cahaya', info: 'Energi yang membuat tempat gelap menjadi terang. Contoh: Sinar matahari, lampu.' },
+      { icon: '🎸', name: 'Energi Bunyi', info: 'Energi yang dihasilkan oleh benda yang bergetar. Contoh: Gitar dipetik, bel sekolah.' },
+      { icon: '🚴', name: 'Energi Gerak', info: 'Energi yang dimiliki benda yang sedang bergerak. Contoh: Kincir angin, sepeda melaju.' },
+      { icon: '🔌', name: 'Energi Listrik', info: 'Energi yang mengalir melalui penghantar listrik. Contoh: Stopkontak, baterai.' },
+      { icon: '🍎', name: 'Energi Kimia', info: 'Energi yang tersimpan dalam bahan kimia/makanan. Contoh: Makanan, bensin, baterai.' }
+    ],
+    renderInteractive: () => `
+      <div style="font-size:74px;margin-bottom:8px;" id="bab1-sim-icon">⚡</div>
+      <h3 id="bab1-sim-title" style="font-size:20px;color:#0F172A;font-weight:900;">Klik Kartu di Sebelah Kiri!</h3>
+      <p id="bab1-sim-text" style="font-size:15px;color:#334155;background:white;padding:14px;border-radius:14px;margin-top:8px;box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        Pilih salah satu dari 6 bentuk energi untuk melihat penjelasan dan contohnya dalam kehidupan sehari-hari.
+      </p>
+      <div style="font-size:12px;font-weight:800;color:#0284C7;">💡 Hukum Kekekalan Energi: Energi tidak dapat diciptakan atau dimusnahkan, hanya berubah bentuk!</div>
+    `
+  },
+  {
+    badge: 'Bab 2 • Tujuan Pembelajaran 2',
+    title: 'Energi Panas (Kalor)',
+    desc: '<b>Sumber energi panas terbesar</b> di Bumi adalah <b>Matahari</b>. Sumber lainnya yaitu api, listrik, dan gesekan dua benda. Energi panas bermanfaat untuk mengeringkan pakaian, memasak makanan, dan menghangatkan tubuh.',
+    cards: [
+      { icon: '☀️', name: 'Matahari', info: 'Mengeringkan pakaian, menjemur ikan/kerupuk, dan membantu pembuatan garam.' },
+      { icon: '🍳', name: 'Api Kompor', info: 'Memasak nasi, merebus air, dan menggoreng makanan agar matang.' },
+      { icon: '🙌', name: 'Gesekan Benda', info: 'Menggosokkan kedua telapak tangan menghasilkan rasa hangat.' }
+    ],
+    renderInteractive: () => `
+      <h3 style="font-size:18px;font-weight:900;color:#C2410C;">🧪 Simulasi Eksperimen Panas</h3>
+      <div id="heat-stage" style="font-size:68px;transition:transform 0.3s;">👕💧</div>
+      <p id="heat-desc" style="font-size:14px;font-weight:700;color:#334155;">Baju masih basah. Tekan tombol sumber panas di bawah!</p>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-3d btn-orange" style="padding:10px 16px;font-size:14px;" onclick="simHeat('sun')">☀️ Jemur Matahari</button>
+        <button class="btn-3d btn-blue" style="padding:10px 16px;font-size:14px;" onclick="simHeat('rub')">🙌 Gosok Tangan</button>
+      </div>
+    `
+  },
+  {
+    badge: 'Bab 3 • Tujuan Pembelajaran 3',
+    title: 'Energi Cahaya',
+    desc: '<b>Energi cahaya</b> memungkinkan kita melihat benda-benda di sekitar. Sumber cahaya utama adalah Matahari, selain lampu, lilin, dan senter. Bagi tumbuhan, cahaya matahari sangat penting untuk proses <b>fotosintesis</b>.',
+    cards: [
+      { icon: '👀', name: 'Bagi Manusia', info: 'Membantu penglihatan, menerangi ruangan saat belajar di malam hari.' },
+      { icon: '🌿', name: 'Bagi Tumbuhan', info: 'Membantu proses fotosintesis untuk membuat makanan dan menghasilkan oksigen.' },
+      { icon: '🦅', name: 'Bagi Hewan', info: 'Membantu hewan mencari makan dan mengenali lingkungan sekitarnya.' }
+    ],
+    renderInteractive: () => `
+      <h3 style="font-size:18px;font-weight:900;color:#B45309;">🌱 Simulasi Fotosintesis Cahaya</h3>
+      <div id="light-stage" style="background:#1E293B;color:white;padding:18px;border-radius:16px;width:100%;transition:all 0.4s;">
+        <div style="font-size:56px;" id="plant-emoji">🌱🌑</div>
+        <div id="light-status" style="font-size:14px;font-weight:700;margin-top:6px;">Keadaan Gelap: Tumbuhan belum berfotosintesis.</div>
+      </div>
+      <button class="btn-3d btn-orange" style="padding:10px 18px;font-size:15px;" onclick="toggleSunlight()">☀️ Nyalakan / Matikan Cahaya Matahari</button>
+    `
+  },
+  {
+    badge: 'Bab 4 • Tujuan Pembelajaran 4',
+    title: 'Energi Bunyi',
+    desc: '<b>Bunyi</b> dihasilkan oleh benda yang <b>bergetar</b>. Benda yang menghasilkan bunyi disebut sumber bunyi. Bunyi dapat merambat melalui 3 medium: <b>benda padat, cair, dan gas (udara)</b>, tetapi tidak bisa merambat di ruang hampa.',
+    cards: [
+      { icon: '🪵', name: 'Benda Padat', info: 'Merambat paling cepat! Contoh: Menempelkan telinga di meja yang diketuk.' },
+      { icon: '💧', name: 'Benda Cair', info: 'Bunyi batu yang diadu di dalam air dapat terdengar.' },
+      { icon: '🌬️', name: 'Benda Gas', info: 'Suara guru mengajar terdengar oleh siswa melalui udara.' }
+    ],
+    renderInteractive: () => `
+      <h3 style="font-size:18px;font-weight:900;color:#6D28D9;">🎹 Studio Getaran & Nada Bunyi</h3>
+      <p style="font-size:13px;color:#475569;">Sentuh tuts alat musik di bawah untuk membuktikan getaran menghasilkan bunyi!</p>
+      <div style="display:flex;gap:8px;justify-content:center;width:100%;">
+        <button class="btn-3d btn-red" style="padding:14px 12px;" onclick="playNote(261.63,'DO')">DO</button>
+        <button class="btn-3d btn-orange" style="padding:14px 12px;" onclick="playNote(293.66,'RE')">RE</button>
+        <button class="btn-3d btn-green" style="padding:14px 12px;" onclick="playNote(329.63,'MI')">MI</button>
+        <button class="btn-3d btn-blue" style="padding:14px 12px;" onclick="playNote(392.00,'SOL')">SOL</button>
+        <button class="btn-3d btn-purple" style="padding:14px 12px;" onclick="playNote(523.25,'DO\'')">DO'</button>
+      </div>
+      <div id="sound-wave-box" style="font-weight:900;color:#7C3AED;font-size:16px;">〰️ Ketuk tuts untuk menggetarkan udara! 〰️</div>
+    `
+  },
+  {
+    badge: 'Bab 5 • Tujuan Pembelajaran 5',
+    title: 'Perubahan Bentuk Energi',
+    desc: 'Dalam kehidupan sehari-hari, manusia mengubah satu bentuk energi ke bentuk energi lainnya agar bermanfaat. Klik tombol alat di sebelah kanan untuk melihat perubahan energinya!',
+    cards: [
+      { icon: '🧺', name: 'Setrika Listrik', info: 'Energi Listrik ➔ Energi Panas' },
+      { icon: '🌀', name: 'Kipas Angin', info: 'Energi Listrik ➔ Energi Gerak' },
+      { icon: '🍚', name: 'Makanan', info: 'Energi Kimia ➔ Energi Gerak & Panas Tubuh' }
+    ],
+    renderInteractive: () => `
+      <h3 style="font-size:18px;font-weight:900;color:#0369A1;">🔄 Mesin Pengubah Energi</h3>
+      <div id="transform-display" style="background:white;padding:14px;border-radius:16px;width:100%;border:2px solid #BAE6FD;">
+        <div style="font-size:48px;" id="tf-icon">🔌 ➡️ 🧺</div>
+        <div style="font-size:16px;font-weight:900;color:#0F172A;margin-top:4px;" id="tf-label">Listrik ➔ Panas (Setrika)</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
+        <button class="btn-3d btn-orange" style="padding:8px;font-size:13px;" onclick="showTransform('🔌 ➡️ 🧺','Energi Listrik ➔ Energi Panas (Setrika)')">🧺 Setrika</button>
+        <button class="btn-3d btn-blue" style="padding:8px;font-size:13px;" onclick="showTransform('🔌 ➡️ 🌀','Energi Listrik ➔ Energi Gerak (Kipas)')">🌀 Kipas Angin</button>
+        <button class="btn-3d btn-purple" style="padding:8px;font-size:13px;" onclick="showTransform('🔋 ➡️ 📻','Energi Kimia ➔ Energi Bunyi (Radio)')">📻 Radio Baterai</button>
+        <button class="btn-3d btn-green" style="padding:8px;font-size:13px;" onclick="showTransform('☀️ ➡️ ⚡','Energi Cahaya ➔ Energi Listrik (Panel Surya)')">☀️ Panel Surya</button>
+      </div>
+    `
+  },
+  {
+    badge: 'Bab 6 • Tujuan Pembelajaran 6',
+    title: 'Penghematan Energi',
+    desc: 'Sebagian besar energi listrik berasal dari bahan bakar fosil (batu bara) yang jumlahnya terbatas. Oleh karena itu, kita wajib <b>menghemat energi</b> agar tidak cepat habis dan menjaga kelestarian bumi.',
+    cards: [
+      { icon: '💡', name: 'Matikan Lampu', info: 'Matikan lampu pada siang hari atau saat meninggalkan ruangan.' },
+      { icon: '🚰', name: 'Hemat Air', info: 'Tutup keran air dengan rapat setelah selesai mencuci tangan.' },
+      { icon: '🚶', name: 'Jalan Kaki/Sepeda', info: 'Gunakan sepeda untuk jarak dekat guna menghemat BBM.' }
+    ],
+    renderInteractive: () => `
+      <h3 style="font-size:18px;font-weight:900;color:#047857;">🏡 Misi Rumah Hemat Energi</h3>
+      <p style="font-size:13px;color:#334155;">Klik alat yang menyala sia-sia untuk menghemat listrik!</p>
+      <div style="display:flex;gap:12px;justify-content:center;width:100%;">
+        <button id="eco-lamp" class="btn-3d btn-orange" style="padding:12px;font-size:14px;" onclick="toggleEco('eco-lamp','💡 Lampu Siang','🌑 Lampu Mati')">💡 Lampu Siang</button>
+        <button id="eco-tv" class="btn-3d btn-orange" style="padding:12px;font-size:14px;" onclick="toggleEco('eco-tv','📺 TV Kosong','📴 TV Mati')">📺 TV Kosong</button>
+      </div>
+      <div id="eco-feedback" style="font-weight:800;color:#059669;font-size:14px;">Ayo matikan perangkat yang tidak dipakai!</div>
+    `
+  }
+];
+
+function selectBab(index) {
+  playSFX('click');
+  document.querySelectorAll('.bab-tab').forEach((t, i) => t.classList.toggle('active', i === index));
+  const b = babData[index];
+  const cardsHtml = b.cards.map((c, idx) => `
+    <div class="e-mini-card" onclick="inspectCard(${index}, ${idx})">
+      <div style="font-size:28px;">${c.icon}</div>
+      <div style="font-weight:800;font-size:13px;color:#0F172A;margin-top:4px;">${c.name}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('materi-content-area').innerHTML = `
+    <div class="materi-info">
+      <div>
+        <span class="materi-badge">${b.badge}</span>
+        <h2>${b.title}</h2>
+        <div class="materi-desc">${b.desc}</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:800;color:#64748B;margin-bottom:6px;">👆 Klik kartu untuk detail:</div>
+        <div class="energy-cards-grid">${cardsHtml}</div>
+      </div>
+    </div>
+    <div class="materi-interactive-box">
+      ${b.renderInteractive()}
+    </div>
+  `;
+}
+
+function inspectCard(babIdx, cardIdx) {
+  playSFX('click');
+  const card = babData[babIdx].cards[cardIdx];
+  if (babIdx === 0) {
+    document.getElementById('bab1-sim-icon').textContent = card.icon;
+    document.getElementById('bab1-sim-title').textContent = card.name;
+    document.getElementById('bab1-sim-text').textContent = card.info;
+  } else {
+    showToast(`${card.icon} ${card.name}: ${card.info}`);
+  }
+}
+
+// Simulasi interaktif di dalam Materi
+function simHeat(mode) {
+  playSFX('correct');
+  const st = document.getElementById('heat-stage');
+  const ds = document.getElementById('heat-desc');
+  if (mode === 'sun') {
+    st.textContent = '☀️ ➡️ 👕✨';
+    ds.textContent = 'Panas matahari menguapkan air sehingga pakaian menjadi kering!';
+  } else {
+    st.textContent = '🙌🔥';
+    ds.textContent = 'Gesekan kedua telapak tangan mengubah energi gerak menjadi energi panas!';
+  }
+}
+
+let sunOn = false;
+function toggleSunlight() {
+  playSFX('click');
+  sunOn = !sunOn;
+  const box = document.getElementById('light-stage');
+  const plant = document.getElementById('plant-emoji');
+  const status = document.getElementById('light-status');
+  if (sunOn) {
+    box.style.background = '#FEF08A';
+    box.style.color = '#713F12';
+    plant.textContent = '🌻☀️🫧';
+    status.textContent = 'Cahaya Matahari Terang: Tumbuhan melakukan fotosintesis & menghasilkan Oksigen!';
+  } else {
+    box.style.background = '#1E293B';
+    box.style.color = 'white';
+    plant.textContent = '🌱🌑';
+    status.textContent = 'Keadaan Gelap: Tumbuhan belum berfotosintesis.';
+  }
+}
+
+function playNote(freq, label) {
+  initAudio();
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.25, now);
+  gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.4);
+  document.getElementById('sound-wave-box').textContent = `🎵 Nada "${label}" berbunyi karena senar/tuts bergetar!`;
+}
+
+function showTransform(icons, label) {
+  playSFX('correct');
+  document.getElementById('tf-icon').textContent = icons;
+  document.getElementById('tf-label').textContent = label;
+}
+
+function toggleEco(btnId, onTxt, offTxt) {
+  playSFX('correct');
+  const btn = document.getElementById(btnId);
+  if (btn.classList.contains('btn-orange')) {
+    btn.classList.remove('btn-orange');
+    btn.classList.add('btn-green');
+    btn.textContent = offTxt;
+  } else {
+    btn.classList.remove('btn-green');
+    btn.classList.add('btn-orange');
+    btn.textContent = onTxt;
+  }
+  const lOff = document.getElementById('eco-lamp').classList.contains('btn-green');
+  const tOff = document.getElementById('eco-tv').classList.contains('btn-green');
+  document.getElementById('eco-feedback').textContent = (lOff && tOff)
+    ? '🌟 Hebat! Semua energi listrik sudah dihemat dengan bijak!'
+    : 'Bagus! Pastikan semua alat yang tidak terpakai dimatikan.';
+}
+
+/* ==========================================================================
+   4. BANK SOAL GAME EDUKASI (1 PLAYER & 2 PLAYER SPLIT SCREEN)
+   ========================================================================== */
+const gamePool = [
+  { type: 'Tebak Gambar', icon: '☀️', q: 'Sumber energi panas dan cahaya terbesar bagi Bumi adalah...', opts: ['Bulan', 'Matahari', 'Lampu', 'Bintang'], ans: 1 },
+  { type: 'Perubahan Energi', icon: '🧺', q: 'Perubahan energi yang terjadi pada setrika listrik adalah...', opts: ['Listrik ➔ Gerak', 'Listrik ➔ Panas', 'Kimia ➔ Bunyi', 'Panas ➔ Cahaya'], ans: 1 },
+  { type: 'Energi Bunyi', icon: '🎸', q: 'Energi bunyi dihasilkan oleh benda yang sedang...', opts: ['Mendingin', 'Bergetar', 'Meleleh', 'Diam'], ans: 1 },
+  { type: 'Tebak Gambar', icon: '🌀', q: 'Kipas angin mengubah energi listrik menjadi energi...', opts: ['Gerak', 'Kimia', 'Panas', 'Cahaya'], ans: 0 },
+  { type: 'Energi Cahaya', icon: '🌿', q: 'Tumbuhan membutuhkan cahaya matahari untuk proses...', opts: ['Pernapasan', 'Fotosintesis', 'Penguapan', 'Pencernaan'], ans: 1 },
+  { type: 'Hemat Energi', icon: '💡', q: 'Tindakan menghemat energi listrik di siang hari yaitu...', opts: ['Menyalakan semua lampu', 'Mematikan lampu ruangan', 'Membuka kulkas lama', 'Menyalakan TV terus'], ans: 1 },
+  { type: 'Perubahan Energi', icon: '🔋', q: 'Baterai menyimpan energi kimia yang dapat diubah menjadi...', opts: ['Energi Listrik', 'Energi Nuklir', 'Energi Angin', 'Energi Air'], ans: 0 },
+  { type: 'Tebak Gambar', icon: '🍎', q: 'Makanan yang kita makan mengandung energi...', opts: ['Listrik', 'Kimia', 'Bunyi', 'Magnet'], ans: 1 }
+];
+
+// --- LOGIKA GAME 1 PLAYER ---
+let p1Round = 0;
+let p1Score = 0;
+
+function start1PlayerGame() {
+  playSFX('win');
+  p1Round = 0;
+  p1Score = 0;
+  document.getElementById('game-lobby').style.display = 'none';
+  document.getElementById('game-2p-view').style.display = 'none';
+  document.getElementById('game-1p-view').style.display = 'flex';
+  render1PRound();
+}
+
+function render1PRound() {
+  if (p1Round >= gamePool.length) {
+    playSFX('win');
+    launchConfetti();
+    document.getElementById('p1-dynamic-body').innerHTML = `
+      <div style="text-align:center;">
+        <div style="font-size:72px;">🏆🎉</div>
+        <h2 style="font-size:28px;font-weight:900;color:#0F172A;">PETUALANGAN SELESAI!</h2>
+        <p style="font-size:18px;color:#475569;margin:8px 0;">Hebat sekali, <b>${studentData.nama}</b>!</p>
+        <div style="font-size:32px;font-weight:900;color:#FF7A00;margin:12px 0;">Skor Akhir: ${p1Score} / ${gamePool.length * 100}</div>
+        <button class="btn-3d btn-blue" onclick="exitGameToLobby()">🔄 Kembali ke Menu Game</button>
+      </div>
+    `;
+    return;
+  }
+
+  const item = gamePool[p1Round];
+  document.getElementById('p1-stage-label').textContent = `Tantangan ${p1Round + 1} / ${gamePool.length} • ${item.type}`;
+  document.getElementById('p1-score-val').textContent = p1Score;
+
+  const optsHtml = item.opts.map((opt, idx) => `
+    <button class="game-opt-btn" onclick="answer1P(this, ${idx}, ${item.ans})">
+      <span style="background:#E0F2FE;color:#0369A1;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;">${['A','B','C','D'][idx]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+
+  document.getElementById('p1-dynamic-body').innerHTML = `
+    <div style="text-align:center;margin-bottom:10px;">
+      <div style="font-size:64px;">${item.icon}</div>
+      <h3 style="font-size:clamp(18px,1.7vw,24px);font-weight:900;color:#0F172A;margin-top:6px;">${item.q}</h3>
+    </div>
+    <div class="options-grid-2x2">${optsHtml}</div>
+  `;
+}
+
+function answer1P(btn, chosen, correct) {
+  const allBtns = document.querySelectorAll('#p1-dynamic-body .game-opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (chosen === correct) {
+    playSFX('correct');
+    btn.classList.add('correct');
+    p1Score += 100;
+    document.getElementById('p1-score-val').textContent = p1Score;
+  } else {
+    playSFX('wrong');
+    btn.classList.add('wrong');
+    allBtns[correct].classList.add('correct');
+  }
+
+  setTimeout(() => {
+    p1Round++;
+    render1PRound();
+  }, 950);
+}
+
+// --- LOGIKA GAME 2 PLAYER DUEL SPLIT-SCREEN PID ---
+const WIN_TARGET = 5; // 5 jawaban benar = 100% baterai penuh!
+let duelState = {
+  p1: { name: 'Pemain 1', score: 0, qIdx: 0, locked: false },
+  p2: { name: 'Pemain 2', score: 0, qIdx: 1, locked: false },
+  over: false
+};
+
+function start2PlayerGame() {
+  playSFX('win');
+  const n1 = document.getElementById('p2-name-left').value.trim() || 'Pemain 1';
+  const n2 = document.getElementById('p2-name-right').value.trim() || 'Pemain 2';
+
+  duelState = {
+    p1: { name: n1, score: 0, qIdx: 0, locked: false },
+    p2: { name: n2, score: 0, qIdx: 4, locked: false },
+    over: false
+  };
+
+  document.getElementById('game-lobby').style.display = 'none';
+  document.getElementById('game-1p-view').style.display = 'none';
+  document.getElementById('game-2p-view').style.display = 'grid';
+
+  document.getElementById('hud-p1-name').textContent = `🔴 ${n1}`;
+  document.getElementById('hud-p2-name').textContent = `🔵 ${n2}`;
+  updateDuelHUD();
+  renderDuelSide('p1');
+  renderDuelSide('p2');
+}
+
+function updateDuelHUD() {
+  const pct1 = Math.min(100, Math.round((duelState.p1.score / WIN_TARGET) * 100));
+  const pct2 = Math.min(100, Math.round((duelState.p2.score / WIN_TARGET) * 100));
+
+  document.getElementById('hud-p1-score').textContent = `Skor: ${duelState.p1.score * 20}`;
+  document.getElementById('hud-p2-score').textContent = `Skor: ${duelState.p2.score * 20}`;
+  document.getElementById('hud-p1-pct').textContent = `${pct1}%`;
+  document.getElementById('hud-p2-pct').textContent = `${pct2}%`;
+  document.getElementById('bar-p1').style.width = `${pct1}%`;
+  document.getElementById('bar-p2').style.width = `${pct2}%`;
+}
+
+function renderDuelSide(playerKey) {
+  if (duelState.over) return;
+  const p = duelState[playerKey];
+  const item = gamePool[p.qIdx % gamePool.length];
+
+  document.getElementById(`qcard-${playerKey}`).innerHTML = `
+    <span style="background:#F1F5F9;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;color:#475569;">${item.type}</span>
+    <div style="font-size:42px;margin:4px 0;">${item.icon}</div>
+    <div style="font-size:clamp(14px,1.25vw,18px);font-weight:900;color:#0F172A;line-height:1.25;">${item.q}</div>
+  `;
+
+  document.getElementById(`opts-${playerKey}`).innerHTML = item.opts.map((opt, idx) => `
+    <button class="split-btn" onclick="answerDuel('${playerKey}', this, ${idx}, ${item.ans})">${opt}</button>
+  `).join('');
+}
+
+function answerDuel(playerKey, btn, chosen, correct) {
+  if (duelState.over || duelState[playerKey].locked) return;
+  duelState[playerKey].locked = true;
+
+  if (chosen === correct) {
+    playSFX('correct');
+    btn.style.background = '#10B981';
+    btn.style.color = 'white';
+    duelState[playerKey].score++;
+    updateDuelHUD();
+
+    if (duelState[playerKey].score >= WIN_TARGET) {
+      duelState.over = true;
+      declareDuelWinner(duelState[playerKey].name);
+      return;
+    }
+  } else {
+    playSFX('wrong');
+    btn.style.background = '#EF4444';
+    btn.style.color = 'white';
+  }
+
+  setTimeout(() => {
+    duelState[playerKey].qIdx++;
+    duelState[playerKey].locked = false;
+    renderDuelSide(playerKey);
+  }, 550);
+}
+
+function declareDuelWinner(winnerName) {
+  playSFX('win');
+  launchConfetti();
+  const banner = `
+    <div style="text-align:center;">
+      <div style="font-size:64px;">🏆⚡🎉</div>
+      <h2 style="font-size:24px;font-weight:900;color:#0F172A;">PEMENANG DUEL:</h2>
+      <div style="font-size:28px;font-weight:900;color:#EA580C;margin:6px 0;">${winnerName}</div>
+      <p style="font-size:14px;color:#475569;margin-bottom:12px;">Baterai Energi terisi penuh 100%!</p>
+      <button class="btn-3d btn-green" onclick="start2PlayerGame()">🔄 Main Lagi</button>
+    </div>
+  `;
+  document.getElementById('qcard-p1').innerHTML = banner;
+  document.getElementById('qcard-p2').innerHTML = banner;
+  document.getElementById('opts-p1').innerHTML = '';
+  document.getElementById('opts-p2').innerHTML = '';
+}
+
+function exitGameToLobby() {
+  playSFX('click');
+  document.getElementById('game-1p-view').style.display = 'none';
+  document.getElementById('game-2p-view').style.display = 'none';
+  document.getElementById('game-lobby').style.display = 'grid';
+}
+
+/* ==========================================================================
+   5. LATIHAN SOAL EVALUASI (10 PILIHAN GANDA + 5 ISIAN SINGKAT)
+   ========================================================================== */
+const quizQuestions = [
+  // 10 Soal Pilihan Ganda (Index 0 - 9)
+  { type: 'pg', q: 'Kemampuan untuk melakukan usaha atau kerja disebut...', opts: ['Gaya', 'Energi', 'Gerak', 'Daya'], ans: 1 },
+  { type: 'pg', q: 'Sumber energi panas dan cahaya terbesar bagi makhluk hidup di Bumi adalah...', opts: ['Matahari', 'Bulan', 'Api unggun', 'Baterai'], ans: 0 },
+  { type: 'pg', q: 'Nelayan memanfaatkan energi panas matahari untuk...', opts: ['Menyalakan lampu', 'Mengeringkan ikan asin', 'Memutar kincir angin', 'Menghidupkan radio'], ans: 1 },
+  { type: 'pg', q: 'Manfaat energi cahaya matahari bagi tumbuhan hijau adalah membantu proses...', opts: ['Penyerbukan', 'Fotosintesis', 'Pengguguran daun', 'Pembusukan'], ans: 1 },
+  { type: 'pg', q: 'Semua benda yang bergetar dan menghasilkan suara disebut...', opts: ['Sumber cahaya', 'Sumber panas', 'Sumber bunyi', 'Sumber listrik'], ans: 2 },
+  { type: 'pg', q: 'Bunyi tidak dapat merambat melalui...', opts: ['Benda padat', 'Benda cair', 'Udara (gas)', 'Ruang hampa udara'], ans: 3 },
+  { type: 'pg', q: 'Perubahan bentuk energi yang terjadi pada kipas angin yang dinyalakan adalah...', opts: ['Listrik menjadi gerak', 'Listrik menjadi panas', 'Gerak menjadi bunyi', 'Kimia menjadi cahaya'], ans: 0 },
+  { type: 'pg', q: 'Alat rumah tangga yang mengubah energi listrik menjadi energi panas adalah...', opts: ['Televisi', 'Blender', 'Setrika listrik', 'Bel listrik'], ans: 2 },
+  { type: 'pg', q: 'Makanan yang kita makan sehari-hari mengandung energi...', opts: ['Listrik', 'Kimia', 'Bunyi', 'Panas'], ans: 1 },
+  { type: 'pg', q: 'Contoh perilaku menghemat energi listrik di rumah adalah...', opts: ['Membiarkan TV menyala saat tidur', 'Mematikan lampu pada siang hari', 'Menyalakan AC dengan pintu terbuka', 'Mengisi daya ponsel semalaman'], ans: 1 },
+
+  // 5 Soal Isian Singkat (Index 10 - 14)
+  { type: 'isian', q: 'Bunyi dihasilkan oleh benda yang sedang ...', ans: ['bergetar', 'getar'] },
+  { type: 'isian', q: 'Panel surya mengubah energi cahaya matahari menjadi energi ...', ans: ['listrik'] },
+  { type: 'isian', q: 'Baterai dan bahan bakar bensin menyimpan energi ...', ans: ['kimia'] },
+  { type: 'isian', q: 'Proses pembuatan makanan pada tumbuhan dengan bantuan cahaya matahari disebut ...', ans: ['fotosintesis'] },
+  { type: 'isian', q: 'Agar energi listrik tidak cepat habis, setelah selesai menonton televisi sebaiknya kita ...', ans: ['mematikannya', 'mematikan', 'matikan'] }
+];
+
+let currentQuizIdx = 0;
+const userQuizAnswers = new Array(quizQuestions.length).fill(null);
+
+function renderQuiz() {
+  const qObj = quizQuestions[currentQuizIdx];
+  const isPG = qObj.type === 'pg';
+
+  document.getElementById('quiz-section-badge').textContent = isPG
+    ? 'Bagian A: Soal Pilihan Ganda (Nomor 1 - 10)'
+    : 'Bagian B: Soal Isian Singkat (Nomor 11 - 15)';
+  document.getElementById('quiz-section-badge').style.background = isPG ? '#DBEAFE' : '#FEF3C7';
+  document.getElementById('quiz-section-badge').style.color = isPG ? '#1E40AF' : '#B45309';
+  document.getElementById('quiz-q-counter').textContent = `Soal Nomor ${currentQuizIdx + 1} dari ${quizQuestions.length}`;
+
+  // Render indikator nomor soal
+  document.getElementById('quiz-dots-container').innerHTML = quizQuestions.map((_, i) => {
+    const isAns = userQuizAnswers[i] !== null && userQuizAnswers[i] !== '';
+    return `<button class="q-dot ${i === currentQuizIdx ? 'current' : ''} ${isAns ? 'answered' : ''}" onclick="jumpQuiz(${i})">${i + 1}</button>`;
+  }).join('');
+
+  // Render isi soal
+  const stage = document.getElementById('quiz-question-stage');
+  if (isPG) {
+    const optsHtml = qObj.opts.map((opt, idx) => {
+      const selected = userQuizAnswers[currentQuizIdx] === idx;
+      return `
+        <button class="game-opt-btn ${selected ? 'correct' : ''}" onclick="selectPGAnswer(${idx})">
+          <span style="background:${selected ? 'white' : '#E2E8F0'};color:${selected ? '#059669' : '#334155'};width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;">${['A','B','C','D'][idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    }).join('');
+
+    stage.innerHTML = `
+      <div style="font-size:clamp(17px,1.6vw,23px);font-weight:800;color:#0F172A;margin-bottom:14px;background:#F8FAFC;padding:16px;border-radius:16px;border:2px solid #E2E8F0;">
+        ${currentQuizIdx + 1}. ${qObj.q}
+      </div>
+      <div class="options-grid-2x2">${optsHtml}</div>
+    `;
+  } else {
+    const val = userQuizAnswers[currentQuizIdx] || '';
+    const keys = ['Q','W','E','R','T','Y','U','I','O','P','A','S','D','F','G','H','J','K','L','⌫','Z','X','C','V','B','N','M','SPASI','HAPUS'];
+    const kbHtml = keys.map(k => `<button class="kb-key" onclick="typeVirtualKey('${k}')">${k}</button>`).join('');
+
+    stage.innerHTML = `
+      <div style="font-size:clamp(17px,1.6vw,23px);font-weight:800;color:#0F172A;margin-bottom:10px;background:#FFFBEB;padding:14px;border-radius:16px;border:2px solid #FDE68A;">
+        ${currentQuizIdx + 1}. ${qObj.q}
+      </div>
+      <input type="text" id="isian-input-box" class="pid-input" style="text-align:center;text-transform:uppercase;letter-spacing:1px;" value="${val}" placeholder="Ketik jawaban atau gunakan keyboard layar di bawah..." oninput="updateIsianAnswer(this.value)">
+      <div class="virtual-kb">${kbHtml}</div>
+    `;
+  }
+
+  document.getElementById('btn-prev-q').style.visibility = currentQuizIdx === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next-q').style.visibility = currentQuizIdx === quizQuestions.length - 1 ? 'hidden' : 'visible';
+}
+
+function selectPGAnswer(idx) {
+  playSFX('click');
+  userQuizAnswers[currentQuizIdx] = idx;
+  renderQuiz();
+}
+
+function updateIsianAnswer(val) {
+  userQuizAnswers[currentQuizIdx] = val;
+  // Update dot status tanpa re-render input agar kursor tidak hilang
+  const dots = document.querySelectorAll('.q-dot');
+  if (dots[currentQuizIdx]) {
+    dots[currentQuizIdx].classList.toggle('answered', val.trim() !== '');
+  }
+}
+
+function typeVirtualKey(key) {
+  playSFX('click');
+  let cur = userQuizAnswers[currentQuizIdx] || '';
+  if (key === '⌫') cur = cur.slice(0, -1);
+  else if (key === 'HAPUS') cur = '';
+  else if (key === 'SPASI') cur += ' ';
+  else cur += key;
+  userQuizAnswers[currentQuizIdx] = cur;
+  renderQuiz();
+}
+
+function navQuiz(dir) {
+  playSFX('click');
+  currentQuizIdx = Math.max(0, Math.min(quizQuestions.length - 1, currentQuizIdx + dir));
+  renderQuiz();
+}
+
+function jumpQuiz(idx) {
+  playSFX('click');
+  currentQuizIdx = idx;
+  renderQuiz();
+}
+
+function finishQuiz() {
+  let correctCount = 0;
+  let reviewHtml = '';
+
+  quizQuestions.forEach((q, idx) => {
+    const uAns = userQuizAnswers[idx];
+    let isCorrect = false;
+    let userText = 'Belum dijawab';
+    let keyText = '';
+
+    if (q.type === 'pg') {
+      isCorrect = uAns === q.ans;
+      if (uAns !== null) userText = q.opts[uAns];
+      keyText = q.opts[q.ans];
+    } else {
+      const clean = (uAns || '').toString().trim().toLowerCase();
+      isCorrect = q.ans.includes(clean);
+      if (clean) userText = clean.toUpperCase();
+      keyText = q.ans[0].toUpperCase();
+    }
+
+    if (isCorrect) correctCount++;
+    reviewHtml += `
+      <div style="background:${isCorrect ? '#ECFDF5' : '#FEF2F2'};border-left:5px solid ${isCorrect ? '#10B981' : '#EF4444'};padding:8px 12px;border-radius:10px;margin-bottom:6px;font-size:13px;">
+        <b>No. ${idx + 1}:</b> ${q.q}<br>
+        <span>Jawabanmu: <b>${userText}</b> ${isCorrect ? '✅' : `❌ (Kunci: <b>${keyText}</b>)`}</span>
+      </div>
+    `;
+  });
+
+  const finalScore = Math.round((correctCount / quizQuestions.length) * 100);
+  studentData.quizScore = finalScore;
+  playSFX('win');
+  if (finalScore >= 70) launchConfetti();
+
+  document.getElementById('quiz-main-box').innerHTML = `
+    <div style="text-align:center;">
+      <div style="font-size:54px;">${finalScore >= 80 ? '🏆🌟' : finalScore >= 60 ? '👏😊' : '💪📚'}</div>
+      <h2 style="font-size:24px;font-weight:900;color:#0F172A;">HASIL EVALUASI PEMBELAJARAN</h2>
+      <p style="font-size:15px;color:#475569;">Siswa: <b>${studentData.nama}</b> (No. Absen ${studentData.absen})</p>
+      <div style="display:inline-block;background:linear-gradient(135deg,#FF9E00,#FF5400);color:white;padding:10px 28px;border-radius:20px;font-size:32px;font-weight:900;margin:8px 0;box-shadow:0 6px 0 #C2410C;">
+        NILAI: ${finalScore}
+      </div>
+      <div style="font-size:14px;font-weight:800;color:#059669;">Benar ${correctCount} dari ${quizQuestions.length} Soal</div>
+    </div>
+    <div style="flex:1;overflow-y:auto;margin:10px 0;padding-right:6px;">
+      ${reviewHtml}
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <button class="btn-3d btn-blue" onclick="resetQuiz()">🔄 Ulangi Latihan</button>
+      <button class="btn-3d btn-green" onclick="switchScreen('screen-refleksi')">🌟 Lanjut ke Refleksi</button>
+    </div>
+  `;
+}
+
+function resetQuiz() {
+  playSFX('click');
+  currentQuizIdx = 0;
+  userQuizAnswers.fill(null);
+  location.reload(); // Reset bersih atau bangun ulang struktur
+}
+
+/* ==========================================================================
+   6. REFLEKSI PEMBELAJARAN & SERTIFIKAT
+   ========================================================================== */
+const refleksiTopics = [
+  '1. Memahami pengertian dan bentuk energi',
+  '2. Mengidentifikasi sumber & manfaat energi panas',
+  '3. Menjelaskan manfaat energi cahaya bagi makhluk hidup',
+  '4. Memahami sumber bunyi dan proses getaran bunyi',
+  '5. Menjelaskan contoh perubahan bentuk energi',
+  '6. Menerapkan perilaku hemat energi sehari-hari'
+];
+const refleksiState = new Array(6).fill('Sangat Paham');
+
+function initRefleksi() {
+  const container = document.getElementById('refleksi-items-container');
+  container.innerHTML = refleksiTopics.map((topic, idx) => `
+    <div class="ref-row">
+      <div style="font-size:13px;font-weight:800;color:#1E293B;flex:1;">${topic}</div>
+      <div class="emoji-choices">
+        <button class="emoji-btn active" onclick="setRefleksi(${idx}, 'Sangat Paham', this)"><span>🤩</span><span>Sangat Paham</span></button>
+        <button class="emoji-btn" onclick="setRefleksi(${idx}, 'Paham', this)"><span>🙂</span><span>Paham</span></button>
+        <button class="emoji-btn" onclick="setRefleksi(${idx}, 'Belajar Lagi', this)"><span>🤔</span><span>Belajar Lagi</span></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setRefleksi(idx, val, btn) {
+  playSFX('click');
+  refleksiState[idx] = val;
+  const siblings = btn.parentElement.querySelectorAll('.emoji-btn');
+  siblings.forEach(s => s.classList.remove('active'));
+  btn.classList.add('active');
+  updateCert();
+}
+
+function updateCert() {
+  document.getElementById('cert-student-name').textContent = studentData.nama;
+  document.getElementById('cert-student-absen').textContent = `Nomor Absen: ${studentData.absen} • Kelas 4 SD`;
+  document.getElementById('cert-quiz-score').textContent = studentData.quizScore !== null ? `${studentData.quizScore} / 100` : 'Belum Dikerjakan';
+
+  const sangatCount = refleksiState.filter(v => v === 'Sangat Paham').length;
+  document.getElementById('cert-ref-status').textContent = sangatCount >= 4 ? 'Sangat Menguasai! 🌟' : 'Terus Semangat! 💪';
+}
+
+function celebrateFinish() {
+  playSFX('win');
+  launchConfetti();
+  showToast(`🎉 Selamat ${studentData.nama}! Kamu telah menyelesaikan pembelajaran IPAS!`);
+}
+
+/* ==========================================================================
+   7. EFEK CONFETTI PERAYAAN (CANVAS OFFLINE)
+   ========================================================================== */
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    w: 10 + Math.random() * 8,
+    h: 6 + Math.random() * 6,
+    color: ['#FF7A00', '#00A8E8', '#FFD100', '#2EC4B6', '#FF595E', '#8338EC'][Math.floor(Math.random() * 6)],
+    vy: 3 + Math.random() * 4,
+    vx: -2 + Math.random() * 4,
+    rot: Math.random() * 360
+  }));
+
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += 5;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 140) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// Inisialisasi awal saat halaman dimuat
+window.onload = function() {
+  selectBab(0);
+  renderQuiz();
+  initRefleksi();
+};
+</script>
+</body>
+</html>
